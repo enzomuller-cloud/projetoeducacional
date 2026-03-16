@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finanças Educa · Educação Financeira para Todos</title>
+    <!-- Google Fonts + Font Awesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f6f9fc;
+            color: #0b2a3b;
+            line-height: 1.5;
+        }
+
+        :root {
+            --primary: #0f5e3f;
+            --primary-light: #1f8b5c;
+            --secondary: #f4b942;
+            --accent: #2d7a9b;
+            --gray-bg: #ecf3f0;
+            --text-dark: #0b2a3b;
+            --text-soft: #2c4b5c;
+            --white-pure: #ffffff;
+            --shadow: 0 15px 30px -10px rgba(0,40,20,0.15);
+        }
+
+        /* header */
+        .navbar {
+            background: var(--white-pure);
+            padding: 1rem 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            box-shadow: 0 4px 12px rgba(0, 30, 20, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.9rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: var(--primary);
+        }
+
+        .logo span {
+            color: var(--secondary);
+            background: #fff3d7;
+            padding: 0.1rem 0.5rem;
+            border-radius: 30px;
+            font-size: 1.6rem;
+            margin-left: 4px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            color: var(--text-dark);
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-light);
+        }
+
+        .btn-destaque {
+            background: var(--primary);
+            color: white !important;
+            padding: 0.6rem 1.6rem;
+            border-radius: 40px;
+            font-weight: 600;
+            box-shadow: 0 6px 12px rgba(15,94,63,0.25);
+        }
+
+        .btn-destaque:hover {
+            background: var(--primary-light);
+            color: white;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(130deg, #e5f2ec 0%, #ffffff 80%);
+            padding: 3.5rem 5%;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+
+        .hero-content {
+            flex: 1 1 380px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.2rem;
+            color: var(--text-dark);
+        }
+
+        .hero-content .destaque-amarelo {
+            background: var(--secondary);
+            color: #0b2a3b;
+            padding: 0.2rem 1rem;
+            border-radius: 60px;
+            display: inline-block;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-soft);
+            max-width: 550px;
+            margin-bottom: 2rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary, .btn-outline {
+            display: inline-block;
+            padding: 0.9rem 2.2rem;
+            border-radius: 60px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 10px 15px -5px var(--primary);
+        }
+
+        .btn-primary:hover {
+            background: #0a4a31;
+            transform: translateY(-3px);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .hero-image {
+            flex: 1 1 280px;
+            text-align: center;
+            font-size: 10rem;
+            color: var(--primary-light);
+            filter: drop-shadow(0 20px 10px rgba(0,80,50,0.2));
+        }
+
+        /* Seção pílulas de conhecimento */
+        .pillars {
+            padding: 4rem 5%;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+        }
+
+        .section-title span {
+            background: #def5e9;
+            padding: 0.2rem 1.2rem;
+            border-radius: 60px;
+            color: var(--primary);
+        }
+
+        .pillar-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .pillar-item {
+            background: #f6fcf9;
+            padding: 2rem 1.5rem;
+            border-radius: 40px;
+            flex: 1 1 200px;
+            max-width: 260px;
+            text-align: center;
+            transition: 0.2s ease;
+            border: 1px solid #c0e0d2;
+        }
+
+        .pillar-item:hover {
+            background: white;
+            box-shadow: var(--shadow);
+            border-color: var(--primary-light);
+        }
+
+        .pillar-item i {
+            font-size: 3.2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .pillar-item h3 {
+            font-size: 1.6rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .pillar-item p {
+            color: #3d5f6e;
+        }
+
+        /* Seção de cursos / trilhas */
+        .courses {
+            padding: 4rem 5%;
+            background: #ecf7f2;
+        }
+
+        .course-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+        }
+
+        .card-course {
+            background: white;
+            border-radius: 40px;
+            padding: 1.8rem;
+            flex: 1 1 260px;
+            max-width: 300px;
+            box-shadow: 0 10px 15px -10px rgba(0,0,0,0.1);
+            border: 1px solid #c0e0d2;
+        }
+
+        .card-course:hover {
+            transform: scale(1.02);
+            border-color: var(--primary);
+        }
+
+        .card-icon {
+            background: #e1f0ea;
+            width: 70px;
+            height: 70px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 1.2rem;
+        }
+
+        .card-course h4 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-course p {
+            color: #3c5a66;
+            margin-bottom: 1.2rem;
+        }
+
+        .badge {
+            background: var(--secondary);
+            padding: 0.3rem 0.8rem;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px dashed #b1cfc2;
+            padding-top: 1rem;
+        }
+
+        .price {
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: var(--primary);
+        }
+
+        .card-footer a {
+            background: var(--primary);
+            color: white;
+            padding: 0.4rem 1.2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* simulador interativo - JavaScript */
+        .simulator {
+            padding: 4rem 5%;
+            background: white;
+        }
+
+        .simulator-box {
+            background: linear-gradient(145deg, #ffffff, #f2faf6);
+            max-width: 700px;
+            margin: 2rem auto 0;
+            padding: 2.5rem;
+            border-radius: 60px;
+            box-shadow: var(--shadow);
+            border: 1px solid #b8decb;
+        }
+
+        .simulator-box h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .simulator-box p {
+            margin-bottom: 2rem;
+            color: #235347;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 0.4rem;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #c0e0d2;
+            border-radius: 40px;
+            font-size: 1.1rem;
+            outline: none;
+            transition: 0.15s;
+        }
+
+        .input-group input:focus {
+            border-color: var(--primary);
+        }
+
+        .range-value {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 0.3rem;
+            color: #0f5e3f;
+            font-weight: 500;
+        }
+
+        .result-box {
+            background: #def5e9;
+            border-radius: 40px;
+            padding: 1.5rem;
+            margin: 2rem 0 1rem;
+            text-align: center;
+        }
+
+        .result-box .value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .simulator button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: 0.2s;
+            width: 100%;
+            box-shadow: 0 8px 12px -8px var(--primary);
+        }
+
+        .simulator button:hover {
+            background: #0a4a31;
+        }
+
+        /* depoimentos */
+        .testimonials {
+            padding: 4rem 5%;
+            background: #e3f1ea;
+        }
+
+        .testimonial-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+            max-width: 1100px;
+            margin: 2rem auto 0;
+        }
+
+        .test-card {
+            background: white;
+            border-radius: 40px;
+            padding: 2rem;
+            flex: 1 1 280px;
+            max-width: 320px;
+            box-shadow: 0 20px 25px -12px rgba(0,60,20,0.2);
+        }
+
+        .test-card i {
+            color: var(--secondary);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .test-card p {
+            font-style: italic;
+            margin-bottom: 1.2rem;
+        }
+
+        .author {
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* newsletter */
+        .newsletter {
+            background: var(--primary);
+            color: white;
+            padding: 4rem 5%;
+            text-align: center;
+        }
+
+        .newsletter h2 {
+            font-size: 2.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .newsletter p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .newsletter-form {
+            display: flex;
+            max-width: 600px;
+            margin: 0 auto;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .newsletter-form input {
+            flex: 2 1 260px;
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: 60px;
+            font-size: 1rem;
+        }
+
+        .newsletter-form button {
+            background: var(--secondary);
+            color: #0b2a3b;
+            border: none;
+            padding: 1rem 2.2rem;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .newsletter-form button:hover {
+            background: #e09c30;
+        }
+
+        /* footer */
+        footer {
+            background: #0b2a3b;
+            color: #bbd9ce;
+            padding: 3rem 5% 1.5rem;
+        }
+
+        .footer-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3rem;
+            justify-content: space-between;
+            margin-bottom: 2.5rem;
+        }
+
+        .footer-col p {
+            max-width: 260px;
+            margin: 1rem 0;
+        }
+
+        .footer-col h4 {
+            color: white;
+            margin-bottom: 1.2rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col li {
+            margin-bottom: 0.7rem;
+        }
+
+        .footer-col a {
+            color: #bbd9ce;
+            text-decoration: none;
+        }
+
+        .footer-col a:hover {
+            color: var(--secondary);
+        }
+
+        .social {
+            display: flex;
+            gap: 1.2rem;
+            font-size: 1.5rem;
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid #2b5b6e;
+            padding-top: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 700px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">Finanças<span>Educa</span></div>
+            <div class="nav-links">
+                <a href="#">Início</a>
+                <a href="#">Cursos</a>
+                <a href="#">Ferramentas</a>
+                <a href="#">Blog</a>
+                <a href="#">Para empresas</a>
+                <a href="#" class="btn-destaque"><i class="fas fa-wallet"></i> Área do aluno</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero-content">
+                <div class="destaque-amarelo">+ de 50 mil alunos</div>
+                <h1>Domine seu dinheiro <br>e construa liberdade <span style="color:var(--primary);">financeira</span></h1>
+                <p>Educação financeira simples, prática e sem jargões. Aprenda a investir, sair das dívidas e realizar sonhos.</p>
+                <div class="hero-buttons">
+                    <a href="#" class="btn-primary">Começar agora →</a>
+                    <a href="#" class="btn-outline">Quero conhecer</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <i class="fas fa-coins"></i>
+            </div>
+        </section>
+
+        <!-- pilares -->
+        <section class="pillars">
+            <h2 class="section-title"><span>Educação que transforma</span></h2>
+            <div class="pillar-grid">
+                <div class="pillar-item">
+                    <i class="fas fa-piggy-bank"></i>
+                    <h3>Economia</h3>
+                    <p>Aprenda a poupar sem sofrimento e crie o hábito de guardar dinheiro.</p>
+                </div>
+                <div class="pillar-item">
+                    <i class="fas fa-chart-pie"></i>
+                    <h3>Investimentos</h3>
+                    <p>Da renda fixa à variável: invista com segurança e consistência.</p>
+                </div>
+                <div class="pillar-item">
+                    <i class="fas fa-balance-scale"></i>
+                    <h3>Planejamento</h3>
+                    <p>Organize suas finanças para curtir o presente sem comprometer o futuro.</p>
+                </div>
+                <div class="pillar-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Proteção</h3>
+                    <p>Seguros, reserva de emergência e como se blindar de imprevistos.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cursos em destaque -->
+        <section class="courses">
+            <h2 class="section-title"><span>Cursos mais procurados</span></h2>
+            <div class="course-cards">
+                <div class="card-course">
+                    <div class="card-icon"><i class="fas fa-rocket"></i></div>
+                    <span class="badge">Iniciante</span>
+                    <h4>Finanças 101</h4>
+                    <p>Organize sua vida financeira do zero, crie orçamento e saia do vermelho.</p>
+                    <div class="card-footer">
+                        <span class="price">R$ 97</span>
+                        <a href="#">Saiba +</a>
+                    </div>
+                </div>
+                <div class="card-course">
+                    <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+                    <span class="badge">Intermediário</span>
+                    <h4>Investidor Consciente</h4>
+                    <p>Ações, FIIs, Tesouro: monte uma carteira sólida e de longo prazo.</p>
+                    <div class="card-footer">
+                        <span class="price">R$ 197</span>
+                        <a href="#">Saiba +</a>
+                    </div>
+                </div>
+                <div class="card-course">
+                    <div class="card-icon"><i class="fas fa-house"></i></div>
+                    <span class="badge">Planejamento</span>
+                    <h4>Sonhos em Números</h4>
+                    <p>Como comprar um imóvel, viajar ou viver de renda de forma realista.</p>
+                    <div class="card-footer">
+                        <span class="price">R$ 147</span>
+                        <a href="#">Saiba +</a>
+                    </div>
+                </div>
+                <div class="card-course">
+                    <div class="card-icon"><i class="fas fa-baby"></i></div>
+                    <span class="badge">Família</span>
+                    <h4>Educação para filhos</h4>
+                    <p>Ensine crianças e adolescentes a lidar com dinheiro desde cedo.</p>
+                    <div class="card-footer">
+                        <span class="price">R$ 127</span>
+                        <a href="#">Saiba +</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Simulador interativo (JavaScript) -->
+        <section class="simulator">
+            <h2 class="section-title"><span>Simulador de juros compostos</span></h2>
+            <div class="simulator-box">
+                <h3><i class="fas fa-calculator" style="color: var(--primary);"></i> Quanto seu dinheiro pode render?</h3>
+                <p>Descubra o poder dos juros compostos com aportes mensais.</p>
+                <div class="input-group">
+                    <label>Valor inicial (R$)</label>
+                    <input type="number" id="valorInicial" value="1000" min="0">
+                </div>
+                <div class="input-group">
+                    <label>Aporte mensal (R$)</label>
+                    <input type="number" id="aporteMensal" value="200" min="0">
+                </div>
+                <div class="input-group">
+                    <label>Taxa de juros anual (%)</label>
+                    <input type="range" id="taxaJuros" min="0" max="15" step="0.1" value="8">
+                    <div class="range-value"><span>0%</span><span id="taxaDisplay">8% a.a.</span><span>15%</span></div>
+                </div>
+                <div class="input-group">
+                    <label>Período (anos)</label>
+                    <input type="range" id="periodoAnos" min="1" max="40" value="10">
+                    <div class="range-value"><span>1 ano</span><span id="anosDisplay">10 anos</span><span>40 anos</span></div>
+                </div>
+                <button id="calcularBtn">Calcular</button>
+                <div class="result-box" id="resultadoBox">
+                    <span class="value" id="valorFinal">R$ 0,00</span>
+                    <p style="margin-top:0.5rem;">valor futuro estimado</p>
+                </div>
+                <small style="color: #3d6b5b;">* simulação com juros compostos, sem correção monetária ou impostos.</small>
+            </div>
+        </section>
+
+        <!-- depoimentos -->
+        <section class="testimonials">
+            <h2 class="section-title"><span>Quem já transformou a vida</span></h2>
+            <div class="testimonial-grid">
+                <div class="test-card">
+                    <i class="fas fa-quote-right"></i>
+                    <p>"Eu estava endividada e achava que nunca sairia do vermelho. Hoje tenho reserva e invisto todo mês."</p>
+                    <div class="author">– Luciana M.</div>
+                </div>
+                <div class="test-card">
+                    <i class="fas fa-quote-right"></i>
+                    <p>"Curso direto ao ponto, sem mimimi. Finalmente entendi como fazer meu dinheiro trabalhar por mim."</p>
+                    <div class="author">– Carlos T.</div>
+                </div>
+                <div class="test-card">
+                    <i class="fas fa-quote-right"></i>
+                    <p>"Aos 50 anos comecei a investir. Com o método FinançasEduca já estou colhendo frutos."</p>
+                    <div class="author">– Rosa P.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- newsletter -->
+        <section class="newsletter">
+            <h2>Dicas direto no seu e-mail</h2>
+            <p>Conteúdos semanais sobre dinheiro, investimentos e mentalidade.</p>
+            <form class="newsletter-form" id="newsletterForm">
+                <input type="email" placeholder="Seu melhor e-mail" required>
+                <button type="submit">Quero receber <i class="fas fa-envelope-open-text"></i></button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo" style="color: white;">Finanças<span style="color:var(--secondary);">Educa</span></div>
+                <p>Educação financeira é liberdade. Nossa missão é levar conhecimento acessível para todos.</p>
+                <div class="social">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Conteúdos</h4>
+                <ul>
+                    <li><a href="#">Cursos</a></li>
+                    <li><a href="#">E-books gratuitos</a></li>
+                    <li><a href="#">Planilhas</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Suporte</h4>
+                <ul>
+                    <li><a href="#">Perguntas frequentes</a></li>
+                    <li><a href="#">Fale conosco</a></li>
+                    <li><a href="#">Termos de uso</a></li>
+                    <li><a href="#">Política de privacidade</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2025 FinançasEduca. Todos os direitos reservados. Educação financeira para todos.
+        </div>
+    </footer>
+
+    <!-- JavaScript do simulador -->
+    <script>
+        (function() {
+            // elementos do simulador
+            const valorInicialInput = document.getElementById('valorInicial');
+            const aporteMensalInput = document.getElementById('aporteMensal');
+            const taxaRange = document.getElementById('taxaJuros');
+            const taxaDisplay = document.getElementById('taxaDisplay');
+            const periodoRange = document.getElementById('periodoAnos');
+            const anosDisplay = document.getElementById('anosDisplay');
+            const calcularBtn = document.getElementById('calcularBtn');
+            const valorFinalSpan = document.getElementById('valorFinal');
+
+            // atualizar labels dos ranges
+            function updateLabels() {
+                taxaDisplay.innerText = taxaRange.value + '% a.a.';
+                anosDisplay.innerText = periodoRange.value + ' anos';
+            }
+
+            taxaRange.addEventListener('input', updateLabels);
+            periodoRange.addEventListener('input', updateLabels);
+            updateLabels(); // inicial
+
+            // função de juros compostos com aporte
+            function calcularJuros() {
+                const P = parseFloat(valorInicialInput.value) || 0;
+                const PMT = parseFloat(aporteMensalInput.value) || 0;
+                let i anual = parseFloat(taxaRange.value) / 100; // taxa anual
+                const t = parseFloat(periodoRange.value); // anos
+
+                // converter taxa anual para mensal (juros compostos equivalente)
+                const iMensal = Math.pow(1 + i anual, 1/12) - 1;
+                const meses = t * 12;
+
+                // fórmula do valor futuro com aportes mensais (postecipado)
+                // VF = P*(1+i)^n + PMT * [ (1+i)^n - 1 ] / i
+                let vf;
+                if (iMensal === 0) {
+                    vf = P + PMT * meses; // sem juros
+                } else {
+                    const fator = Math.pow(1 + iMensal, meses);
+                    vf = P * fator + PMT * ( (fator - 1) / iMensal );
+                }
+
+                return vf;
+            }
+
+            function formatMoney(value) {
+                return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            }
+
+            function atualizarResultado() {
+                const vf = calcularJuros();
+                valorFinalSpan.innerText = formatMoney(vf);
+            }
+
+            calcularBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                atualizarResultado();
+            });
+
+            // também pode atualizar ao mudar inputs (opcional)
+            valorInicialInput.addEventListener('input', atualizarResultado);
+            aporteMensalInput.addEventListener('input', atualizarResultado);
+            taxaRange.addEventListener('input', function() {
+                updateLabels();
+                atualizarResultado();
+            });
+            periodoRange.addEventListener('input', function() {
+                updateLabels();
+                atualizarResultado();
+            });
+
+            atualizarResultado(); // chamada inicial
+
+            // newsletter apenas simulação
+            document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Obrigado por assinar! Em breve você receberá dicas de educação financeira.');
+                this.reset();
+            });
+        })();
+    </script>
+</body>
+</html>
