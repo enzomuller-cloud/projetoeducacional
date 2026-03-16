@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Finanças Educa · Cursos Interativos com IA</title>
+    <title>Finanças Educa · Cursos Interativos</title>
     <!-- Google Fonts + Font Awesome -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -245,7 +245,7 @@
             font-weight: 600;
             font-size: 0.9rem;
             transition: background 0.2s;
-            pointer-events: auto; /* garantir que o clique no botão funcione */
+            pointer-events: auto;
         }
 
         .card-footer a:hover {
@@ -388,45 +388,11 @@
             background: var(--primary-light);
         }
 
-        /* simulador + IA (igual antes) */
+        /* simulador (sem o botão IA no header) */
         .simulator {
             padding: 4rem 5%;
             background: white;
             position: relative;
-        }
-
-        .simulator-header {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 1rem;
-            flex-wrap: wrap;
-            margin-bottom: 1rem;
-        }
-
-        .ia-button {
-            background: var(--ia-bg);
-            color: white;
-            border: none;
-            border-radius: 60px;
-            padding: 0.7rem 1.5rem;
-            font-weight: 600;
-            font-size: 1rem;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-            transition: 0.2s;
-        }
-
-        .ia-button i {
-            font-size: 1.3rem;
-        }
-
-        .ia-button:hover {
-            background: #1f2e3b;
-            transform: scale(1.02);
         }
 
         .simulator-box {
@@ -516,10 +482,39 @@
             background: #0a4a31;
         }
 
-        /* painel da IA (chat) */
+        /* --- BOTÃO FLUTUANTE DA IA (BOLINHA) --- */
+        .ia-float-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 70px;
+            height: 70px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.2rem;
+            box-shadow: 0 10px 25px rgba(0, 60, 30, 0.4);
+            cursor: pointer;
+            border: 3px solid white;
+            transition: transform 0.2s, background 0.2s;
+            z-index: 1000;
+        }
+
+        .ia-float-btn:hover {
+            background: var(--primary-light);
+            transform: scale(1.1);
+        }
+
+        /* painel da IA (chat) - agora estilo janela flutuante */
         .ia-panel {
-            max-width: 700px;
-            margin: 1rem auto 0;
+            position: fixed;
+            bottom: 120px;
+            right: 30px;
+            width: 350px;
+            max-width: calc(100vw - 60px);
             background: white;
             border-radius: 40px;
             padding: 1.5rem;
@@ -527,6 +522,7 @@
             border: 2px solid var(--primary-light);
             display: none;
             transition: 0.3s;
+            z-index: 1001;
         }
 
         .ia-panel.show {
@@ -799,7 +795,7 @@
                 <a href="#">Ferramentas</a>
                 <a href="#">Blog</a>
                 <a href="#">Para empresas</a>
-                <a href="#" class="btn-destaque"><i class="fas fa-robot"></i> Área do aluno</a>
+                <a href="#" class="btn-destaque"><i class="fas fa-user-graduate"></i> Área do aluno</a>
             </div>
         </nav>
     </header>
@@ -902,12 +898,9 @@
             </div>
         </div>
 
-        <!-- Simulador de juros compostos com IA -->
+        <!-- Simulador de juros compostos (sem o botão IA no header) -->
         <section class="simulator">
-            <div class="simulator-header">
-                <h2 class="section-title" style="margin-bottom:0;"><span>Simulador com IA</span></h2>
-                <button class="ia-button" id="iaToggleBtn"><i class="fas fa-robot"></i> Assistente IA</button>
-            </div>
+            <h2 class="section-title" style="margin-bottom:0;"><span>Simulador de juros compostos</span></h2>
             <div class="simulator-box">
                 <h3><i class="fas fa-calculator" style="color: var(--primary);"></i> Quanto seu dinheiro pode render?</h3>
                 <p>Descubra o poder dos juros compostos com aportes mensais.</p>
@@ -936,28 +929,33 @@
                 </div>
                 <small style="color: #3d6b5b;">* simulação com juros compostos, sem correção monetária ou impostos.</small>
             </div>
+        </section>
 
-            <!-- painel da IA (inicialmente oculto) -->
-            <div class="ia-panel" id="iaPanel">
-                <div class="ia-header">
-                    <div class="ia-avatar"><i class="fas fa-robot"></i></div>
-                    <div>
-                        <div class="ia-title">Assistente Financeiro IA</div>
-                        <div class="ia-sub">Pergunte sobre juros compostos</div>
-                    </div>
-                    <button class="close-ia" id="closeIaBtn"><i class="fas fa-times"></i></button>
+        <!-- BOLINHA FLUTUANTE DA IA -->
+        <div class="ia-float-btn" id="iaFloatBtn">
+            <i class="fas fa-robot"></i>
+        </div>
+
+        <!-- painel da IA (chat flutuante) -->
+        <div class="ia-panel" id="iaPanel">
+            <div class="ia-header">
+                <div class="ia-avatar"><i class="fas fa-robot"></i></div>
+                <div>
+                    <div class="ia-title">Assistente IA</div>
+                    <div class="ia-sub">Pergunte sobre juros</div>
                 </div>
-                <div class="chat-messages" id="chatMessages">
-                    <div class="message assistant">
-                        <div class="bubble">Olá! Posso ajudar com o simulador. Pergunte algo como "quanto rende com aporte de 300?" ou "explique juros compostos".</div>
-                    </div>
-                </div>
-                <div class="chat-input-area">
-                    <input type="text" id="chatInput" placeholder="Digite sua pergunta...">
-                    <button id="sendChatBtn"><i class="fas fa-paper-plane"></i></button>
+                <button class="close-ia" id="closeIaBtn"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="message assistant">
+                    <div class="bubble">Olá! Posso ajudar com o simulador. Pergunte algo como "quanto rende com aporte de 300?" ou "explique juros compostos".</div>
                 </div>
             </div>
-        </section>
+            <div class="chat-input-area">
+                <input type="text" id="chatInput" placeholder="Digite sua pergunta...">
+                <button id="sendChatBtn"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
 
         <!-- depoimentos -->
         <section class="testimonials">
@@ -1027,7 +1025,7 @@
         </div>
     </footer>
 
-    <!-- JavaScript do modal, simulador e IA -->
+    <!-- JavaScript do modal, simulador e IA flutuante -->
     <script>
         (function() {
             // ----- Dados dos cursos (para o modal) -----
@@ -1105,14 +1103,12 @@
                     const data = coursesData[courseId];
                     if (!data) return;
 
-                    // Atualizar conteúdo do modal
                     modalIcon.innerHTML = `<i class="fas ${data.icon}"></i>`;
                     modalTitle.textContent = data.title;
                     modalBadge.textContent = data.badge;
                     modalDescription.textContent = data.description;
                     modalPrice.textContent = data.price;
 
-                    // Preencher detalhes
                     modalDetails.innerHTML = '';
                     data.details.forEach(detail => {
                         const li = document.createElement('li');
@@ -1120,12 +1116,10 @@
                         modalDetails.appendChild(li);
                     });
 
-                    // Mostrar modal
                     modalOverlay.classList.add('active');
                 });
             });
 
-            // Fechar modal ao clicar no X ou fora do modal
             modalClose.addEventListener('click', () => {
                 modalOverlay.classList.remove('active');
             });
@@ -1136,13 +1130,12 @@
                 }
             });
 
-            // Botão Inscrever-se (simulação)
             modalEnroll.addEventListener('click', () => {
                 alert('Redirecionando para página de inscrição (simulação).');
                 modalOverlay.classList.remove('active');
             });
 
-            // ----- Simulador de juros compostos (igual antes) -----
+            // ----- Simulador de juros compostos -----
             const valorInicialInput = document.getElementById('valorInicial');
             const aporteMensalInput = document.getElementById('aporteMensal');
             const taxaRange = document.getElementById('taxaJuros');
@@ -1206,20 +1199,26 @@
             });
             atualizarResultado();
 
-            // ----- IA (igual antes) -----
-            const iaToggleBtn = document.getElementById('iaToggleBtn');
+            // ----- IA flutuante (bolinha) -----
+            const iaFloatBtn = document.getElementById('iaFloatBtn');
             const iaPanel = document.getElementById('iaPanel');
             const closeIaBtn = document.getElementById('closeIaBtn');
             const chatMessages = document.getElementById('chatMessages');
             const chatInput = document.getElementById('chatInput');
             const sendChatBtn = document.getElementById('sendChatBtn');
 
-            iaToggleBtn.addEventListener('click', () => {
+            // Alternar painel ao clicar na bolinha
+            iaFloatBtn.addEventListener('click', () => {
                 iaPanel.classList.toggle('show');
             });
+
+            // Fechar painel ao clicar no X
             closeIaBtn.addEventListener('click', () => {
                 iaPanel.classList.remove('show');
             });
+
+            // Fechar painel se clicar fora (opcional, mas pode atrapalhar)
+            // Vamos manter simples.
 
             function addMessage(text, sender = 'user') {
                 const msgDiv = document.createElement('div');
