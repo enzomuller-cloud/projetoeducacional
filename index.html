@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Finanças Educa · Educação Financeira com IA</title>
+    <title>Finanças Educa · Cursos Interativos com IA</title>
     <!-- Google Fonts + Font Awesome -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -180,6 +180,8 @@
             max-width: 300px;
             box-shadow: 0 10px 15px -10px rgba(0,0,0,0.1);
             border: 1px solid #c0e0d2;
+            transition: transform 0.2s, border-color 0.2s;
+            cursor: pointer;
         }
 
         .card-course:hover {
@@ -242,9 +244,151 @@
             text-decoration: none;
             font-weight: 600;
             font-size: 0.9rem;
+            transition: background 0.2s;
+            pointer-events: auto; /* garantir que o clique no botão funcione */
         }
 
-        /* simulador + IA */
+        .card-footer a:hover {
+            background: var(--primary-light);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: white;
+            max-width: 500px;
+            width: 90%;
+            border-radius: 48px;
+            padding: 2.5rem;
+            box-shadow: 0 30px 40px -15px #0b2a3b;
+            position: relative;
+            transform: scale(0.9);
+            transition: transform 0.3s;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #7b9e8d;
+            transition: color 0.2s;
+        }
+
+        .modal-close:hover {
+            color: var(--primary);
+        }
+
+        .modal-icon {
+            background: #e1f0ea;
+            width: 70px;
+            height: 70px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .modal-badge {
+            background: var(--secondary);
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 1.2rem;
+        }
+
+        .modal-description {
+            color: #2c4b5c;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .modal-details {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .modal-details li {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .modal-details i {
+            color: var(--primary);
+            width: 24px;
+            font-size: 1.3rem;
+        }
+
+        .modal-price {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            border-top: 2px dashed #b1cfc2;
+            padding-top: 1.5rem;
+        }
+
+        .modal-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 1rem;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .modal-btn:hover {
+            background: var(--primary-light);
+        }
+
+        /* simulador + IA (igual antes) */
         .simulator {
             padding: 4rem 5%;
             background: white;
@@ -661,7 +805,7 @@
     </header>
 
     <main>
-        <!-- pilares (agora primeiro) -->
+        <!-- pilares -->
         <section class="pillars">
             <h2 class="section-title"><span>Educação que transforma</span></h2>
             <div class="pillar-grid">
@@ -688,52 +832,75 @@
             </div>
         </section>
 
-        <!-- Cursos em destaque -->
+        <!-- Cursos em destaque (interativos) -->
         <section class="courses">
             <h2 class="section-title"><span>Cursos mais procurados</span></h2>
             <div class="course-cards">
-                <div class="card-course">
+                <!-- Curso 1: Finanças 101 -->
+                <div class="card-course" data-course="1">
                     <div class="card-icon"><i class="fas fa-rocket"></i></div>
                     <span class="badge">Iniciante</span>
                     <h4>Finanças 101</h4>
                     <p>Organize sua vida financeira do zero, crie orçamento e saia do vermelho.</p>
                     <div class="card-footer">
                         <span class="price">R$ 97</span>
-                        <a href="#">Saiba +</a>
+                        <a href="#" class="saiba-mais-btn" data-course="1">Saiba +</a>
                     </div>
                 </div>
-                <div class="card-course">
+                <!-- Curso 2: Investidor Consciente -->
+                <div class="card-course" data-course="2">
                     <div class="card-icon"><i class="fas fa-chart-line"></i></div>
                     <span class="badge">Intermediário</span>
                     <h4>Investidor Consciente</h4>
                     <p>Ações, FIIs, Tesouro: monte uma carteira sólida e de longo prazo.</p>
                     <div class="card-footer">
                         <span class="price">R$ 197</span>
-                        <a href="#">Saiba +</a>
+                        <a href="#" class="saiba-mais-btn" data-course="2">Saiba +</a>
                     </div>
                 </div>
-                <div class="card-course">
+                <!-- Curso 3: Sonhos em Números -->
+                <div class="card-course" data-course="3">
                     <div class="card-icon"><i class="fas fa-house"></i></div>
                     <span class="badge">Planejamento</span>
                     <h4>Sonhos em Números</h4>
                     <p>Como comprar um imóvel, viajar ou viver de renda de forma realista.</p>
                     <div class="card-footer">
                         <span class="price">R$ 147</span>
-                        <a href="#">Saiba +</a>
+                        <a href="#" class="saiba-mais-btn" data-course="3">Saiba +</a>
                     </div>
                 </div>
-                <div class="card-course">
+                <!-- Curso 4: Educação para filhos -->
+                <div class="card-course" data-course="4">
                     <div class="card-icon"><i class="fas fa-baby"></i></div>
                     <span class="badge">Família</span>
                     <h4>Educação para filhos</h4>
                     <p>Ensine crianças e adolescentes a lidar com dinheiro desde cedo.</p>
                     <div class="card-footer">
                         <span class="price">R$ 127</span>
-                        <a href="#">Saiba +</a>
+                        <a href="#" class="saiba-mais-btn" data-course="4">Saiba +</a>
                     </div>
                 </div>
             </div>
         </section>
+
+        <!-- Modal de detalhes do curso -->
+        <div class="modal-overlay" id="modalOverlay">
+            <div class="modal-content">
+                <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
+                <div class="modal-icon" id="modalIcon"><i class="fas fa-rocket"></i></div>
+                <h3 class="modal-title" id="modalTitle">Finanças 101</h3>
+                <span class="modal-badge" id="modalBadge">Iniciante</span>
+                <p class="modal-description" id="modalDescription">Organize sua vida financeira do zero, crie orçamento e saia do vermelho.</p>
+                <ul class="modal-details" id="modalDetails">
+                    <li><i class="fas fa-clock"></i> Carga horária: 20 horas</li>
+                    <li><i class="fas fa-video"></i> 45 videoaulas</li>
+                    <li><i class="fas fa-file-pdf"></i> Material de apoio incluso</li>
+                    <li><i class="fas fa-certificate"></i> Certificado de conclusão</li>
+                </ul>
+                <div class="modal-price" id="modalPrice">R$ 97</div>
+                <button class="modal-btn" id="modalEnroll">Inscrever-se agora</button>
+            </div>
+        </div>
 
         <!-- Simulador de juros compostos com IA -->
         <section class="simulator">
@@ -860,10 +1027,122 @@
         </div>
     </footer>
 
-    <!-- JavaScript do simulador + IA -->
+    <!-- JavaScript do modal, simulador e IA -->
     <script>
         (function() {
-            // elementos do simulador
+            // ----- Dados dos cursos (para o modal) -----
+            const coursesData = {
+                1: {
+                    title: "Finanças 101",
+                    badge: "Iniciante",
+                    description: "Organize sua vida financeira do zero, crie orçamento e saia do vermelho.",
+                    icon: "fa-rocket",
+                    price: "R$ 97",
+                    details: [
+                        { icon: "fa-clock", text: "Carga horária: 20 horas" },
+                        { icon: "fa-video", text: "45 videoaulas" },
+                        { icon: "fa-file-pdf", text: "Material de apoio incluso" },
+                        { icon: "fa-certificate", text: "Certificado de conclusão" }
+                    ]
+                },
+                2: {
+                    title: "Investidor Consciente",
+                    badge: "Intermediário",
+                    description: "Ações, FIIs, Tesouro: monte uma carteira sólida e de longo prazo.",
+                    icon: "fa-chart-line",
+                    price: "R$ 197",
+                    details: [
+                        { icon: "fa-clock", text: "Carga horária: 35 horas" },
+                        { icon: "fa-video", text: "60 videoaulas" },
+                        { icon: "fa-file-pdf", text: "Planilhas exclusivas" },
+                        { icon: "fa-certificate", text: "Certificado de conclusão" }
+                    ]
+                },
+                3: {
+                    title: "Sonhos em Números",
+                    badge: "Planejamento",
+                    description: "Como comprar um imóvel, viajar ou viver de renda de forma realista.",
+                    icon: "fa-house",
+                    price: "R$ 147",
+                    details: [
+                        { icon: "fa-clock", text: "Carga horária: 25 horas" },
+                        { icon: "fa-video", text: "50 videoaulas" },
+                        { icon: "fa-file-pdf", text: "Calculadora de sonhos" },
+                        { icon: "fa-certificate", text: "Certificado de conclusão" }
+                    ]
+                },
+                4: {
+                    title: "Educação para filhos",
+                    badge: "Família",
+                    description: "Ensine crianças e adolescentes a lidar com dinheiro desde cedo.",
+                    icon: "fa-baby",
+                    price: "R$ 127",
+                    details: [
+                        { icon: "fa-clock", text: "Carga horária: 15 horas" },
+                        { icon: "fa-video", text: "30 videoaulas" },
+                        { icon: "fa-file-pdf", text: "Guias para pais" },
+                        { icon: "fa-certificate", text: "Certificado de conclusão" }
+                    ]
+                }
+            };
+
+            // ----- Elementos do modal -----
+            const modalOverlay = document.getElementById('modalOverlay');
+            const modalClose = document.getElementById('modalClose');
+            const modalIcon = document.getElementById('modalIcon');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalBadge = document.getElementById('modalBadge');
+            const modalDescription = document.getElementById('modalDescription');
+            const modalDetails = document.getElementById('modalDetails');
+            const modalPrice = document.getElementById('modalPrice');
+            const modalEnroll = document.getElementById('modalEnroll');
+
+            // Abrir modal ao clicar em "Saiba +"
+            document.querySelectorAll('.saiba-mais-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const courseId = this.dataset.course;
+                    const data = coursesData[courseId];
+                    if (!data) return;
+
+                    // Atualizar conteúdo do modal
+                    modalIcon.innerHTML = `<i class="fas ${data.icon}"></i>`;
+                    modalTitle.textContent = data.title;
+                    modalBadge.textContent = data.badge;
+                    modalDescription.textContent = data.description;
+                    modalPrice.textContent = data.price;
+
+                    // Preencher detalhes
+                    modalDetails.innerHTML = '';
+                    data.details.forEach(detail => {
+                        const li = document.createElement('li');
+                        li.innerHTML = `<i class="fas ${detail.icon}"></i> ${detail.text}`;
+                        modalDetails.appendChild(li);
+                    });
+
+                    // Mostrar modal
+                    modalOverlay.classList.add('active');
+                });
+            });
+
+            // Fechar modal ao clicar no X ou fora do modal
+            modalClose.addEventListener('click', () => {
+                modalOverlay.classList.remove('active');
+            });
+
+            modalOverlay.addEventListener('click', function(e) {
+                if (e.target === modalOverlay) {
+                    modalOverlay.classList.remove('active');
+                }
+            });
+
+            // Botão Inscrever-se (simulação)
+            modalEnroll.addEventListener('click', () => {
+                alert('Redirecionando para página de inscrição (simulação).');
+                modalOverlay.classList.remove('active');
+            });
+
+            // ----- Simulador de juros compostos (igual antes) -----
             const valorInicialInput = document.getElementById('valorInicial');
             const aporteMensalInput = document.getElementById('aporteMensal');
             const taxaRange = document.getElementById('taxaJuros');
@@ -873,15 +1152,6 @@
             const calcularBtn = document.getElementById('calcularBtn');
             const valorFinalSpan = document.getElementById('valorFinal');
 
-            // elementos IA
-            const iaToggleBtn = document.getElementById('iaToggleBtn');
-            const iaPanel = document.getElementById('iaPanel');
-            const closeIaBtn = document.getElementById('closeIaBtn');
-            const chatMessages = document.getElementById('chatMessages');
-            const chatInput = document.getElementById('chatInput');
-            const sendChatBtn = document.getElementById('sendChatBtn');
-
-            // atualizar labels dos ranges
             function updateLabels() {
                 taxaDisplay.innerText = taxaRange.value + '% a.a.';
                 anosDisplay.innerText = periodoRange.value + ' anos';
@@ -889,9 +1159,8 @@
 
             taxaRange.addEventListener('input', updateLabels);
             periodoRange.addEventListener('input', updateLabels);
-            updateLabels(); // inicial
+            updateLabels();
 
-            // função de juros compostos com aporte
             function calcularJuros() {
                 const P = parseFloat(valorInicialInput.value) || 0;
                 const PMT = parseFloat(aporteMensalInput.value) || 0;
@@ -925,7 +1194,6 @@
                 atualizarResultado();
             });
 
-            // atualizar também nos inputs
             valorInicialInput.addEventListener('input', atualizarResultado);
             aporteMensalInput.addEventListener('input', atualizarResultado);
             taxaRange.addEventListener('input', function() {
@@ -936,10 +1204,16 @@
                 updateLabels();
                 atualizarResultado();
             });
-
             atualizarResultado();
 
-            // controle do painel IA
+            // ----- IA (igual antes) -----
+            const iaToggleBtn = document.getElementById('iaToggleBtn');
+            const iaPanel = document.getElementById('iaPanel');
+            const closeIaBtn = document.getElementById('closeIaBtn');
+            const chatMessages = document.getElementById('chatMessages');
+            const chatInput = document.getElementById('chatInput');
+            const sendChatBtn = document.getElementById('sendChatBtn');
+
             iaToggleBtn.addEventListener('click', () => {
                 iaPanel.classList.toggle('show');
             });
@@ -947,7 +1221,6 @@
                 iaPanel.classList.remove('show');
             });
 
-            // função para adicionar mensagem no chat
             function addMessage(text, sender = 'user') {
                 const msgDiv = document.createElement('div');
                 msgDiv.classList.add('message', sender);
@@ -959,7 +1232,6 @@
                 chatMessages.scrollTop = chatMessages.scrollHeight;
             }
 
-            // respostas automáticas simulando IA (contextualizadas)
             function getIAResponse(pergunta) {
                 const p = pergunta.toLowerCase();
                 const vf = calcularJuros();
@@ -992,7 +1264,6 @@
                 addMessage(txt, 'user');
                 chatInput.value = '';
 
-                // simular processamento da IA
                 setTimeout(() => {
                     const resposta = getIAResponse(txt);
                     addMessage(resposta, 'assistant');
@@ -1004,7 +1275,7 @@
                 if (e.key === 'Enter') sendMessage();
             });
 
-            // newsletter apenas simulação
+            // Newsletter
             document.getElementById('newsletterForm').addEventListener('submit', function(e) {
                 e.preventDefault();
                 alert('Obrigado por assinar! Em breve você receberá dicas de educação financeira.');
